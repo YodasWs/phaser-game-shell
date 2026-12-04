@@ -1,0 +1,1 @@
+"use strict";(()=>{"use strict";window.json={},yodasws.page("home").setRoute({template:"pages/home.html",route:"/"})})();
