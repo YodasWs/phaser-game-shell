@@ -1,11 +1,18 @@
 import Scenes from './scenes/scenes.mjs';
 
+const palette = { // Olive Grove
+	background: '#3F4A2F', // olive green
+	color: '#F5F1E3', // light parchment
+	accent: '#C2A878', // grain gold
+	highlight: '#6B5A3C', // wood brown
+	stroke: '#3A2F2A', // dark walnut brown
+};
+
 yodasws.page('pageGame').setRoute({
 	template: 'pages/game/game.html',
 	canonicalRoute: '/game/',
 	route: '/game/?',
 }).on('load', () => {
-	const preloadSceneName = 'preload-screen';
 	const game = new Phaser.Game({
 		type: Phaser.AUTO,
 		backgroundColor: '#000000',
@@ -13,30 +20,57 @@ yodasws.page('pageGame').setRoute({
 			mode: Phaser.Scale.EXPAND,
 			autoCenter: Phaser.Scale.CENTER_BOTH,
 		},
-		scene: {
-			key: preloadSceneName,
-			preload() {
+		scene: [
+			{
+				key: 'PreloadScene',
+				preload() {
+					// Load Assets only for the first scene, a mini loading screen
+					this.cameras.main.setBackgroundColor(palette.background);
+					const { width, height } = this.cameras.main;
+					const centerX = width / 2;
+					const centerY = height / 2;
+
+					this.add.text(
+						centerX,
+						centerY - 50,
+						'Samuel B Grundman',
+						{
+							fontFamily: 'Trebuchet MS',
+							fontSize: '96px',
+							fontStyle: 'bold',
+							color: palette.color,
+							stroke: palette.stroke,
+							strokeThickness: 0,
+							align: 'center',
+						},
+					).setOrigin(0.5);
+
+					this.add.text(
+						centerX,
+						centerY + 30,
+						'presents',
+						{
+							fontFamily: 'Trebuchet MS',
+							fontSize: '32px',
+							fontStyle: 'normal',
+							color: palette.color,
+							stroke: palette.stroke,
+							strokeThickness: 0,
+							align: 'center',
+						},
+					).setOrigin(0.5);
+				},
+				create() {
+					setTimeout(() => {
+						this.scene.start('TitleScene');
+					}, Math.random() * 500 + 1000);
+				},
 			},
-			create() {
-				// TODO: Load assests only for the Title Screen scene, then load the rest of the game assets in the Title Screen scene
-			},
-		},
+			...Scenes,
+		],
 		parent: document.querySelector('main'),
 		dom: {
 			createContainer: true,
 		},
-	});
-
-	Promise.all(Object.values(Scenes).map((scene) => {
-		game.scene.add(scene.key, scene, scene.autoStart || false);
-		// This jumps to the Title Scene, the scene holding the title screen
-		if (scene.autoStart) {
-			return new Promise((resolve) => {
-				game.events.once(`scene-created-${scene.key}`, resolve);
-			});
-		}
-		return true;
-	})).then(() => {
-		game.scene.stop(preloadSceneName);
 	});
 });

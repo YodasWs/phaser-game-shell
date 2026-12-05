@@ -1,6 +1,6 @@
 {
 	"name": "@yodasws/phaser-game-shell",
-	"version": "0.5.4",
+	"version": "0.0.1",
 	"description": "Sam Grundman's Super Awesome Phaser Game Shell for rapid game development.",
 	"main": "gulpfile.js",
 	"type": "module",
