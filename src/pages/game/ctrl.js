@@ -35,7 +35,7 @@ yodasws.page('pageGame').setRoute({
 						centerY - 50,
 						'Samuel B Grundman',
 						{
-							fontFamily: 'Trebuchet MS',
+							fontFamily: 'Arial',
 							fontSize: '96px',
 							fontStyle: 'bold',
 							color: palette.color,
@@ -50,7 +50,7 @@ yodasws.page('pageGame').setRoute({
 						centerY + 30,
 						'presents',
 						{
-							fontFamily: 'Trebuchet MS',
+							fontFamily: 'Arial',
 							fontSize: '32px',
 							fontStyle: 'normal',
 							color: palette.color,

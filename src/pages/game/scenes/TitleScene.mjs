@@ -40,7 +40,7 @@ export default class TitleScene extends Phaser.Scene {
 			centerY - 50,
 			'Phaser Game Shell',
 			{
-				fontFamily: 'Trebuchet MS',
+				fontFamily: 'Arial',
 				fontSize: '96px',
 				fontStyle: 'bold',
 				color: palette.color,
@@ -56,7 +56,7 @@ export default class TitleScene extends Phaser.Scene {
 			height - line2FontSize - 10,
 			'version 0.0.1',
 			{
-				fontFamily: 'Trebuchet MS',
+				fontFamily: 'Arial',
 				fontSize: `${line2FontSize}px`,
 				fontStyle: '',
 				color: palette.color,

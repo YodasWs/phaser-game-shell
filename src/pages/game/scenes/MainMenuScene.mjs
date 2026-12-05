@@ -24,7 +24,7 @@ export default class MainMenuScene extends Phaser.Scene {
 			10,
 			'Phaser Game Shell',
 			{
-				fontFamily: 'Trebuchet MS',
+				fontFamily: 'Arial',
 				fontSize: '72px',
 				fontStyle: 'bold',
 				color: palette.color,
@@ -39,7 +39,7 @@ export default class MainMenuScene extends Phaser.Scene {
 			90,
 			'Main Menu',
 			{
-				fontFamily: 'Trebuchet MS',
+				fontFamily: 'Arial',
 				fontSize: '40px',
 				fontStyle: '',
 				color: palette.color,
