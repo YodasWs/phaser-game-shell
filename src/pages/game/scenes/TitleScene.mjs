@@ -6,10 +6,31 @@ const palette = { // Olive Grove
 	stroke: '#3A2F2A', // dark walnut brown
 };
 
-export default {
-	key: 'TitleScene',
+export default class TitleScene extends Phaser.Scene {
+	#minimumTimeElapsed = false;
+	#introComplete = false;
+
+	constructor() {
+		super({
+			key: 'TitleScene',
+		});
+	}
+
 	preload() {
 		this.cameras.main.setBackgroundColor(palette.background);
+	}
+
+	create() {
+		this.time.delayedCall(3000, () => {
+			this.#minimumTimeElapsed = true;
+			this.#tryAdvance();
+		});
+
+		this.playIntro();
+	}
+
+	playIntro() {
+		// Fade in, logo animation, etc.
 		const { width, height } = this.cameras.main;
 		const centerX = width / 2;
 		const centerY = height / 2;
@@ -44,7 +65,20 @@ export default {
 				align: 'right',
 			},
 		).setOrigin(1, 0);
-	},
-	create() {
-	},
+
+		this.#introComplete = true;
+		this.#tryAdvance();
+	}
+
+	#tryAdvance() {
+		if (!this.#minimumTimeElapsed) {
+			return;
+		}
+
+		if (!this.#introComplete) {
+			return;
+		}
+
+		this.scene.start('MainMenuScene');
+	}
 }

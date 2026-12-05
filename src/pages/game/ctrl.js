@@ -61,9 +61,9 @@ yodasws.page('pageGame').setRoute({
 					).setOrigin(0.5);
 				},
 				create() {
-					setTimeout(() => {
+					this.time.delayedCall(Math.random() * 500 + 1000, () => {
 						this.scene.start('TitleScene');
-					}, Math.random() * 500 + 1000);
+					});
 				},
 			},
 			...Scenes,
