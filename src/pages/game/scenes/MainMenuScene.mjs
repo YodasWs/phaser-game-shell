@@ -45,7 +45,6 @@ export default class MainMenuScene extends Phaser.Scene {
 		return button;
 	}
 
-
 	preload() {
 		this.cameras.main.setBackgroundColor(palette.background);
 		const { width, height } = this.cameras.main;
