@@ -1,11 +1,13 @@
 import Scenes from './scenes/scenes.mjs';
 
 const palette = { // Olive Grove
+	fontFamily: 'Trebuchet MS',
 	background: '#3F4A2F', // olive green
 	color: '#F5F1E3', // light parchment
 	accent: '#C2A878', // grain gold
 	highlight: '#6B5A3C', // wood brown
-	stroke: '#3A2F2A', // dark walnut brown
+	stroke: 'none',
+	strokeThickness: 0,
 };
 
 yodasws.page('pageGame').setRoute({
@@ -35,11 +37,9 @@ yodasws.page('pageGame').setRoute({
 						centerY - 50,
 						'Samuel B Grundman',
 						{
-							fontFamily: 'Arial',
+							...palette,
 							fontSize: '96px',
 							fontStyle: 'bold',
-							color: palette.color,
-							stroke: palette.stroke,
 							strokeThickness: 0,
 							align: 'center',
 						},
@@ -50,12 +50,9 @@ yodasws.page('pageGame').setRoute({
 						centerY + 30,
 						'presents',
 						{
-							fontFamily: 'Arial',
+							...palette,
 							fontSize: '32px',
 							fontStyle: 'normal',
-							color: palette.color,
-							stroke: palette.stroke,
-							strokeThickness: 0,
 							align: 'center',
 						},
 					).setOrigin(0.5);

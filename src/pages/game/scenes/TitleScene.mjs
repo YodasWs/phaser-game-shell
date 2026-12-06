@@ -1,9 +1,11 @@
 const palette = { // Olive Grove
+	fontFamily: 'Trebuchet MS',
 	background: '#3F4A2F', // olive green
 	color: '#F5F1E3', // light parchment
 	accent: '#C2A878', // grain gold
 	highlight: '#6B5A3C', // wood brown
-	stroke: '#3A2F2A', // dark walnut brown
+	stroke: 'none',
+	strokeThickness: 0,
 };
 
 export default class TitleScene extends Phaser.Scene {
@@ -40,12 +42,9 @@ export default class TitleScene extends Phaser.Scene {
 			centerY - 50,
 			'Phaser Game Shell',
 			{
-				fontFamily: 'Arial',
+				...palette,
 				fontSize: '96px',
 				fontStyle: 'bold',
-				color: palette.color,
-				stroke: palette.stroke,
-				strokeThickness: 0,
 				align: 'center',
 			},
 		).setOrigin(0.5);
@@ -56,12 +55,9 @@ export default class TitleScene extends Phaser.Scene {
 			height - line2FontSize - 10,
 			'version 0.0.1',
 			{
-				fontFamily: 'Arial',
+				...palette,
 				fontSize: `${line2FontSize}px`,
 				fontStyle: '',
-				color: palette.color,
-				stroke: palette.stroke,
-				strokeThickness: 0,
 				align: 'right',
 			},
 		).setOrigin(1, 0);
