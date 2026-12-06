@@ -5,6 +5,16 @@ const palette = { // Olive Grove
 	highlight: '#6B5A3C', // wood brown
 	stroke: 'none',
 	strokeThickness: 0,
+	buttons: {
+		backgroundColor: 'white',
+		color: 'black',
+		stroke: 'none',
+		fontSize: '40px',
+		fontStyle: '',
+	},
+	buttonHover: {
+		backgroundColor: '#C2A878', // grain gold
+	},
 };
 
 export default class MainMenuScene extends Phaser.Scene {
@@ -13,6 +23,28 @@ export default class MainMenuScene extends Phaser.Scene {
 			key: 'MainMenuScene',
 		});
 	}
+
+	#createButton(x, y, text, callback) {
+		const button = this.add.text(x, y, text, {
+			...palette,
+			...palette.buttons,
+			align: 'center',
+		}).setOrigin(0.5, 0);
+
+		button.setInteractive({ useHandCursor: true })
+			.on('pointerdown', () => {
+				callback();
+			})
+			.on('pointerover', () => {
+				button.setStyle(palette.buttonHover);
+			})
+			.on('pointerout', () => {
+				button.setStyle(palette.buttons);
+			});
+
+		return button;
+	}
+
 
 	preload() {
 		this.cameras.main.setBackgroundColor(palette.background);
@@ -43,6 +75,11 @@ export default class MainMenuScene extends Phaser.Scene {
 				align: 'center',
 			},
 		).setOrigin(0.5, 0);
+
+		// Buttons
+		this.#createButton(centerX, centerY, 'New Game', () => {
+			this.scene.start('MainGameScene');
+		});
 	}
 
 	create() {
